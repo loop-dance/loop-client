@@ -1,0 +1,83 @@
+name: Auto Label
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+  pull_request_target:
+    types: [opened, edited, reopened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: auto-label-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  auto-label:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 제목과 작성자로 라벨 적용
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const params = {
+              ...context.repo,
+              issue_number: context.issue.number,
+            };
+
+            const { data: target } = await github.rest.issues.get(params);
+
+            const typeLabels = [
+              { pattern: /^\[feat\]/i, label: '✨ Feat' },
+              { pattern: /^\[(bug|fix)\]/i, label: '🐞 Fix' },
+              { pattern: /^\[docs\]/i, label: '📃 Docs' },
+              { pattern: /^\[refactor\]/i, label: '🔨 Refactor' },
+              { pattern: /^\[deploy\]/i, label: '🚀 Deploy' },
+              { pattern: /^\[hotfix\]/i, label: '🚨 HotFix' },
+              { pattern: /^\[chore\]/i, label: '🧹 Chore' },
+              { pattern: /^\[init\]/i, label: '⚙️ Init' },
+            ];
+
+            const authorLabels = {
+              eunigo: '🍋 고은',
+              joyrii: '🐤 예슬',
+              juhyung03: '🦩 주형',
+              zzos0014: '🐒 지민',
+            };
+
+            const typeLabel = typeLabels.find(({ pattern }) =>
+              pattern.test(target.title.trim())
+            )?.label;
+
+            const authorLabel =
+              authorLabels[target.user.login.toLowerCase()];
+
+            const labels = [typeLabel, authorLabel].filter(Boolean);
+
+            if (labels.length > 0) {
+              await github.rest.issues.addLabels({
+                ...params,
+                labels,
+              });
+            }
+
+            if (typeLabel) {
+              const managedLabels = new Set(
+                typeLabels.map(({ label }) => label)
+              );
+
+              for (const label of target.labels) {
+                if (
+                  managedLabels.has(label.name) &&
+                  label.name !== typeLabel
+                ) {
+                  await github.rest.issues.removeLabel({
+                    ...params,
+                    name: label.name,
+                  });
+                }
+              }
+            }

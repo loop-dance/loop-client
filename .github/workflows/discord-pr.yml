@@ -2,7 +2,7 @@ name: Discord PR Notification
 
 on:
   pull_request:
-    types: [opened, reopened, closed]
+    types: [opened, reopened, ready_for_review, closed]
   pull_request_review:
     types: [submitted]
 
@@ -53,11 +53,16 @@ jobs:
 
           switch (process.env.EVENT_NAME) {
             case 'pull_request':
+              if (pr.draft) process.exit(0);
+
               if (event.action === 'opened') {
                 heading = '🔁 새로운 Loop가 시작됐어요!';
                 color = colors.blue;
               } else if (event.action === 'reopened') {
                 heading = '🔄 PR이 다시 열렸어요!';
+                color = colors.blue;
+              } else if (event.action === 'ready_for_review') {
+                heading = '👀 리뷰할 준비가 되었어요!';
                 color = colors.blue;
               } else if (pr.merged) {
                 heading = '🎉 머지되었어요!';
@@ -103,7 +108,9 @@ jobs:
           ];
 
           if (content.trim()) {
-            description.push('', content.slice(0, 1000));
+            const preview =
+              content.length > 1000 ? `${content.slice(0, 1000)}...` : content;
+            description.push('', preview);
           }
 
           const payload = {

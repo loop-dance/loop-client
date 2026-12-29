@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import QueryProvider from '@/app/query-provider';
+import MSWProvider from '@/shared/mocks/msw-provider/msw-provider';
 
 import '@/shared/styles/globals.css';
 
@@ -14,7 +15,9 @@ const RootLayout = ({ children }: LayoutProps<'/'>) => {
   return (
     <html lang="ko">
       <body>
-        <QueryProvider>{children}</QueryProvider>
+        <MSWProvider>
+          <QueryProvider>{children}</QueryProvider>
+        </MSWProvider>
       </body>
     </html>
   );

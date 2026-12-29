@@ -3,3 +3,4 @@ out
 pnpm-lock.yaml
 next-env.d.ts
 AGENTS.md
+public/mockServiceWorker.js

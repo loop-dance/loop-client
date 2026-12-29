@@ -1,0 +1,9 @@
+@theme inline {
+  --radius-*: initial;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-sm-md: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}

@@ -12,29 +12,29 @@
   --gray-900: #202124;
   --gray-950: #0e0f12;
 
-  --blue-50: #f1f4ff;
-  --blue-100: #cedaff;
-  --blue-200: #abbfff;
-  --blue-300: #87a4ff;
-  --blue-400: #6486ff;
-  --blue-500: #3f66ff;
-  --blue-600: #1f3bff;
-  --blue-700: #152dd1;
-  --blue-800: #1020a3;
-  --blue-900: #0c1575;
-  --blue-950: #070c4a;
+  --purple-50: #f8f1ff;
+  --purple-100: #e8d0ff;
+  --purple-200: #d7adfc;
+  --purple-300: #c887fd;
+  --purple-400: #b75df9;
+  --purple-500: #ac36f5;
+  --purple-600: #8628c0;
+  --purple-700: #6c1f9c;
+  --purple-800: #531579;
+  --purple-900: #3a0c57;
+  --purple-950: #240538;
 
-  --lime-100: #f4ffcf;
-  --lime-300: #e3fba2;
-  --lime-500: #c1f700;
-  --lime-700: #85b400;
-  --lime-900: #4a6b00;
+  --mint-100: #deffe8;
+  --mint-300: #aafec7;
+  --mint-500: #3dff9a;
+  --mint-700: #229f5e;
+  --mint-900: #0c502c;
 
-  --orange-100: #ffe3d4;
-  --orange-300: #ffae89;
-  --orange-500: #ff6826;
-  --orange-700: #c03800;
-  --orange-900: #781d00;
+  --orange-100: #ffe5d8;
+  --orange-300: #ffb38c;
+  --orange-500: #ff7714;
+  --orange-700: #a54b09;
+  --orange-900: #582402;
 }
 
 :root {
@@ -53,17 +53,17 @@
 
   --border-default: var(--gray-100);
   --border-strong: var(--gray-200);
-  --border-focus: var(--blue-600);
+  --border-focus: var(--purple-500);
 
-  --main-fill: var(--blue-600);
+  --main-fill: var(--purple-500);
   --main-on-fill: var(--gray-0);
-  --main-text: var(--blue-600);
-  --main-subtle: var(--blue-50);
+  --main-text: var(--purple-600);
+  --main-subtle: var(--purple-50);
 
-  --lime-fill: var(--lime-500);
-  --lime-on-fill: var(--gray-950);
-  --lime-text: var(--lime-900);
-  --lime-subtle: var(--lime-100);
+  --mint-fill: var(--mint-500);
+  --mint-on-fill: var(--gray-950);
+  --mint-text: var(--mint-900);
+  --mint-subtle: var(--mint-100);
 
   --orange-fill: var(--orange-500);
   --orange-text: var(--orange-700);
@@ -82,11 +82,11 @@
 
     --border-default: var(--gray-800);
 
-    --main-text: var(--blue-300);
-    --main-subtle: var(--blue-900);
+    --main-text: var(--purple-300);
+    --main-subtle: var(--purple-900);
 
-    --lime-text: var(--lime-100);
-    --lime-subtle: var(--lime-900);
+    --mint-text: var(--mint-100);
+    --mint-subtle: var(--mint-900);
 
     --orange-text: var(--orange-100);
     --orange-subtle: var(--orange-700);
@@ -115,10 +115,10 @@
   --color-main-on-fill: var(--main-on-fill);
   --color-main-text: var(--main-text);
   --color-main-subtle: var(--main-subtle);
-  --color-lime-fill: var(--lime-fill);
-  --color-lime-on-fill: var(--lime-on-fill);
-  --color-lime-text: var(--lime-text);
-  --color-lime-subtle: var(--lime-subtle);
+  --color-mint-fill: var(--mint-fill);
+  --color-mint-on-fill: var(--mint-on-fill);
+  --color-mint-text: var(--mint-text);
+  --color-mint-subtle: var(--mint-subtle);
   --color-orange-fill: var(--orange-fill);
   --color-orange-text: var(--orange-text);
   --color-orange-subtle: var(--orange-subtle);

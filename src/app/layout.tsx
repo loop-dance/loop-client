@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "@/shared/styles/globals.css";
-import { MSWProvider } from "@/shared/mocks/MSWProvider";
+import MSWProvider from "@/shared/mocks/msw-provider/msw-provider";
 
 export const metadata: Metadata = {
   title: "LOOP",

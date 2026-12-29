@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import '@/shared/styles/globals.css';
+import MSWProvider from '@/shared/mocks/msw-provider/msw-provider';
 
 export const metadata: Metadata = {
   title: 'LOOP',
@@ -10,7 +11,9 @@ export const metadata: Metadata = {
 const RootLayout = ({ children }: LayoutProps<'/'>) => {
   return (
     <html lang="ko">
-      <body>{children}</body>
+      <body>
+        <MSWProvider>{children}</MSWProvider>
+      </body>
     </html>
   );
 };

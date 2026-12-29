@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import 'wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css';
 import '@/shared/styles/globals.css';
 
 export const metadata: Metadata = {

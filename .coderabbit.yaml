@@ -6,7 +6,7 @@ reviews:
   profile: chill
   poem: true
 
-  high_level_summary: false
+  high_level_summary: true
   high_level_summary_in_walkthrough: true
 
   changed_files_summary: false
@@ -17,6 +17,25 @@ reviews:
   suggested_reviewers: false
 
   assess_linked_issues: true
+
+  estimate_code_review_effort: false
+  review_info: false
+
+  pre_merge_checks:
+    title:
+      mode: 'off'
+    description:
+      mode: 'off'
+
+  finishing_touches:
+    autofix:
+      enabled: false
+    unit_tests:
+      enabled: false
+    fix_ci:
+      enabled: false
+    resolve_merge_conflict:
+      enabled: false
 
   auto_approvals:
     enabled: false

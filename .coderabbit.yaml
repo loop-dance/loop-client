@@ -1,0 +1,69 @@
+language: ko-KR
+
+tone_instructions: '팀원에게 말하듯 부드러운 존댓말(~해요)로 짧게 써 주세요. 문제가 되는 이유와 수정 방법을 함께 알려 주세요. 단순 취향 차이는 언급하지 마세요.'
+
+reviews:
+  profile: chill
+  poem: true
+
+  high_level_summary: false
+  high_level_summary_in_walkthrough: true
+
+  changed_files_summary: false
+  sequence_diagrams: false
+  related_issues: false
+  related_prs: false
+  suggested_labels: false
+  suggested_reviewers: false
+
+  assess_linked_issues: true
+
+  auto_approvals:
+    enabled: false
+
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - '^develop$'
+
+  path_filters:
+    - '!pnpm-lock.yaml'
+    - '!public/mockServiceWorker.js'
+
+  path_instructions:
+    - path: 'src/**/*.{ts,tsx}'
+      instructions: |
+        리뷰 방식
+        - 버그, null과 에러 처리 누락, 타입 안정성, 불필요한 렌더링을 먼저 확인하고, 그다음 아래 팀 컨벤션을 확인해 주세요.
+        - 문제점과 이유, 대안을 함께 알려 주세요. 필요하면 짧은 예시 코드도 보여 주세요.
+        - 꼭 필요한 내용만, 해당 코드 줄에 코멘트로 남겨 주세요.
+        - ESLint와 Prettier가 잡는 내용은 언급하지 마세요.
+
+        네이밍
+        - 파일과 폴더는 kebab-case, 컴포넌트와 타입은 PascalCase, 변수와 함수는 camelCase, 상수는 UPPER_SNAKE_CASE를 써요.
+        - 함수 이름은 동사 + 명사로 지어요. 예: getClassList, postLike
+        - boolean은 is, has, should로 시작해요. 예: isModalOpen
+        - 이벤트 props는 on + 명사 + 동사(onLikeClick), 구현 함수는 handle + 명사 + 동사(handleLikeClick)로 지어요. onClickLike 형태는 쓰지 않아요.
+        - handle은 이벤트 핸들러에만 써요.
+        - 의미를 알기 어려운 숫자는 상수로 분리해요. 예: 3000 대신 TOAST_DURATION
+
+        타입
+        - 기본은 interface를 쓰고, 유니언처럼 interface로 표현할 수 없을 때만 type을 써요.
+        - 컴포넌트 props 타입은 Props, API 타입은 Request 또는 Response로 끝나요.
+
+        코드
+        - for 문 대신 map, forEach, filter를 써요.
+        - 배열은 스프레드 문법으로 복사해요.
+        - 리스트의 key는 고유한 id를 써요. index는 순서와 개수가 바뀌지 않는 정적 리스트에만 허용하고, 랜덤 값은 쓰지 않아요.
+
+    - path: 'src/**/*.tsx'
+      instructions: |
+        - 컴포넌트는 props를 구조 분해하고, 파일 끝에서 export default 해요.
+        - 의미 없는 div 대신 시맨틱 태그를 쓰고, 감쌀 필요가 없으면 fragment를 써요.
+        - 이미지의 alt, 버튼의 이름, 키보드 조작, 모달 포커스 이동 같은 접근성을 확인해 주세요.
+        - 상태와 핸들러가 많아지면 커스텀 훅으로 분리하도록 제안해 주세요.
+
+    - path: 'src/**/apis/**/*.ts'
+      instructions: |
+        - queryKey는 constants/query-key.ts 한 파일에서 관리해요. 다른 파일에 직접 적은 queryKey가 있으면 알려 주세요.

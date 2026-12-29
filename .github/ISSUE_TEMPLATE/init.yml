@@ -1,6 +1,6 @@
 name: ⚙️Init
 description: 프로젝트 초기 설정
-title: '[⚙️Init] '
+title: '[Init] '
 
 body:
   - type: textarea

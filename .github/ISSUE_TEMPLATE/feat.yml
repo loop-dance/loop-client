@@ -1,6 +1,6 @@
 name: ✨Feat
 description: 새로운 기능 구현
-title: '[✨Feat] '
+title: '[Feat] '
 
 body:
   - type: textarea

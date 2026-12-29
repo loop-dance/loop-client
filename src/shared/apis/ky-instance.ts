@@ -1,0 +1,10 @@
+import ky from 'ky';
+
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+const REQUEST_TIMEOUT = 10_000;
+
+export const apiClient = ky.create({
+  prefix: BASE_URL,
+  timeout: REQUEST_TIMEOUT,
+  retry: 0,
+});

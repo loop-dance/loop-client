@@ -1,4 +1,7 @@
 import type { Metadata } from 'next';
+
+import QueryProvider from '@/app/query-provider';
+
 import '@/shared/styles/globals.css';
 
 export const metadata: Metadata = {
@@ -10,7 +13,9 @@ export const metadata: Metadata = {
 const RootLayout = ({ children }: LayoutProps<'/'>) => {
   return (
     <html lang="ko">
-      <body>{children}</body>
+      <body>
+        <QueryProvider>{children}</QueryProvider>
+      </body>
     </html>
   );
 };

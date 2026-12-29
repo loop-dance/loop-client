@@ -5,13 +5,12 @@ on:
     types: [opened, reopened, closed]
   pull_request_review:
     types: [submitted]
-  pull_request_review_comment:
-    types: [created]
 
 permissions: {}
 
 jobs:
   discord-notification:
+    if: github.event.sender.login != 'coderabbitai[bot]'
     runs-on: ubuntu-latest
 
     steps:
@@ -38,6 +37,7 @@ jobs:
           };
 
           const author = members[sender.login.toLowerCase()] ?? sender.login;
+          const prAuthor = members[pr.user.login.toLowerCase()] ?? pr.user.login;
 
           const colors = {
             blue: 5814783,
@@ -49,6 +49,7 @@ jobs:
           let color;
           let url = pr.html_url;
           let content = '';
+          let authorText = `👤 ${author}`;
 
           switch (process.env.EVENT_NAME) {
             case 'pull_request':
@@ -75,37 +76,30 @@ jobs:
               if (review.state === 'approved') {
                 heading = '💚 리뷰를 통과했어요!';
                 color = colors.green;
+                authorText = `👤 ${author}님이 ${prAuthor}님의 PR을 승인했어요!`;
               } else if (review.state === 'changes_requested') {
                 heading = '🛠️ 조금만 더 다듬어 볼까요?';
                 color = colors.red;
+                authorText = `👤 ${author}님이 ${prAuthor}님에게 수정을 요청했어요!`;
               } else if (review.state === 'commented') {
-                if (!content.trim()) process.exit(0);
-                heading = '💬 새로운 리뷰가 도착했어요!';
+                if (sender.login === pr.user.login) {
+                  heading = '💌 리뷰에 답장이 왔어요!';
+                  authorText = `👤 ${author}님이 리뷰에 답장을 남겼어요!`;
+                } else {
+                  heading = '💬 새로운 리뷰가 도착했어요!';
+                  authorText = `👤 ${author}님이 ${prAuthor}님에게 리뷰를 남겼어요!`;
+                }
                 color = colors.blue;
               } else {
                 process.exit(0);
               }
-              break;
-
-            case 'pull_request_review_comment':
-              const comment = event.comment;
-              url = comment.html_url;
-              content = comment.body || '';
-
-              if (comment.in_reply_to_id) {
-                heading = '💌 리뷰에 답장이 왔어요!';
-              } else {
-                heading = '💬 새로운 리뷰가 도착했어요!';
-              }
-
-              color = colors.blue;
               break;
           }
 
           const description = [
             `**[#${pr.number} ${pr.title}](${pr.html_url})**`,
             '',
-            `👤 ${author}`,
+            authorText,
           ];
 
           if (content.trim()) {

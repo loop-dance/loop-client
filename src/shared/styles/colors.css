@@ -38,7 +38,7 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --bg-default: var(--gray-50);
   --bg-surface: var(--gray-0);
@@ -68,29 +68,6 @@
   --orange-fill: var(--orange-500);
   --orange-text: var(--orange-700);
   --orange-subtle: var(--orange-100);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg-default: var(--gray-950);
-    --bg-surface: var(--gray-900);
-    --bg-muted: var(--gray-800);
-
-    --text-primary: var(--gray-50);
-    --text-secondary: var(--gray-300);
-    --text-disabled: var(--gray-600);
-
-    --border-default: var(--gray-800);
-
-    --main-text: var(--purple-300);
-    --main-subtle: var(--purple-900);
-
-    --mint-text: var(--mint-100);
-    --mint-subtle: var(--mint-900);
-
-    --orange-text: var(--orange-100);
-    --orange-subtle: var(--orange-700);
-  }
 }
 
 @theme inline {

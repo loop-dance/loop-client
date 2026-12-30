@@ -1,0 +1,146 @@
+name: Discord PR Notification
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review, closed]
+  pull_request_review:
+    types: [submitted]
+
+permissions: {}
+
+jobs:
+  discord-notification:
+    if: github.event.sender.login != 'coderabbitai[bot]'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send Discord Notification
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const event = JSON.parse(
+            fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')
+          );
+
+          const pr = event.pull_request;
+          const sender = event.sender;
+          const webhook = process.env.DISCORD_WEBHOOK_URL;
+
+          const members = {
+            eunigo: '고은',
+            joyrii: '예슬',
+            juhyung03: '주형',
+            zzos0014: '지민',
+          };
+
+          const author = members[sender.login.toLowerCase()] ?? sender.login;
+          const prAuthor = members[pr.user.login.toLowerCase()] ?? pr.user.login;
+
+          const colors = {
+            blue: 5814783,
+            green: 5763719,
+            red: 15548997,
+          };
+
+          let heading;
+          let color;
+          let url = pr.html_url;
+          let content = '';
+          let authorText = `👤 ${author}`;
+
+          switch (process.env.EVENT_NAME) {
+            case 'pull_request':
+              if (pr.draft) process.exit(0);
+
+              if (event.action === 'opened') {
+                heading = '🔁 새로운 Loop가 시작됐어요!';
+                color = colors.blue;
+              } else if (event.action === 'reopened') {
+                heading = '🔄 PR이 다시 열렸어요!';
+                color = colors.blue;
+              } else if (event.action === 'ready_for_review') {
+                heading = '👀 리뷰할 준비가 되었어요!';
+                color = colors.blue;
+              } else if (pr.merged) {
+                heading = '🎉 머지되었어요!';
+                color = colors.green;
+              } else {
+                heading = '🚪 PR이 닫혔어요!';
+                color = colors.red;
+              }
+              break;
+
+            case 'pull_request_review':
+              const review = event.review;
+              url = review.html_url;
+              content = review.body || '';
+
+              if (review.state === 'approved') {
+                heading = '💚 리뷰를 통과했어요!';
+                color = colors.green;
+                authorText = `👤 ${author}님이 ${prAuthor}님의 PR을 승인했어요!`;
+              } else if (review.state === 'changes_requested') {
+                heading = '🛠️ 조금만 더 다듬어 볼까요?';
+                color = colors.red;
+                authorText = `👤 ${author}님이 ${prAuthor}님에게 수정을 요청했어요!`;
+              } else if (review.state === 'commented') {
+                if (sender.login === pr.user.login) {
+                  heading = '💌 리뷰에 답장이 왔어요!';
+                  authorText = `👤 ${author}님이 리뷰에 답장을 남겼어요!`;
+                } else {
+                  heading = '💬 새로운 리뷰가 도착했어요!';
+                  authorText = `👤 ${author}님이 ${prAuthor}님에게 리뷰를 남겼어요!`;
+                }
+                color = colors.blue;
+              } else {
+                process.exit(0);
+              }
+              break;
+          }
+
+          const description = [
+            `**[#${pr.number} ${pr.title}](${pr.html_url})**`,
+            '',
+            authorText,
+          ];
+
+          if (content.trim()) {
+            const preview =
+              content.length > 1000 ? `${content.slice(0, 1000)}...` : content;
+            description.push('', preview);
+          }
+
+          const payload = {
+            allowed_mentions: { parse: [] },
+            embeds: [
+              {
+                title: heading,
+                url,
+                color,
+                description: description.join('\n'),
+              },
+            ],
+          };
+
+          if (!webhook) {
+            throw new Error('DISCORD_WEBHOOK_URL Secret이 없습니다.');
+          }
+
+          fetch(webhook, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          })
+            .then(response => {
+              if (!response.ok) {
+                throw new Error(`Discord 전송 실패: ${response.status}`);
+              }
+            })
+            .catch(error => {
+              console.error(error.message);
+              process.exit(1);
+            });
+          NODE

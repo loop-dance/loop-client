@@ -1,0 +1,61 @@
+name: Auto Assign
+
+on:
+  issues:
+    types: [opened]
+  pull_request:
+    types: [opened, ready_for_review, reopened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  auto-assign:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Auto Assign
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+
+            const members = ['eunigo', 'Juhyung03', 'joyrii', 'zzos0014'];
+
+            // 팀원이 아니면 자동 할당을 건너뜀
+            const target = context.payload.issue ?? context.payload.pull_request;
+            const author = target.user.login;
+
+            if (
+              !members.some(
+                (member) => member.toLowerCase() === author.toLowerCase()
+              )
+            ) return;
+
+            await github.rest.issues.addAssignees({
+              owner,
+              repo,
+              issue_number: target.number,
+              assignees: [author],
+            });
+
+            const pr = context.payload.pull_request;
+
+            // Issue와 Draft PR은 Reviewer 할당을 건너뜀
+            if (!pr || pr.draft) return;
+
+            const reviewers = members.filter(
+              (member) => member.toLowerCase() !== author.toLowerCase()
+            );
+
+            try {
+              await github.rest.pulls.requestReviewers({
+                owner,
+                repo,
+                pull_number: pr.number,
+                reviewers,
+              });
+            } catch (error) {
+              core.setFailed(`리뷰어 지정 실패: ${error.message}`);
+            }

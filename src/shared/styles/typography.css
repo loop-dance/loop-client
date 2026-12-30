@@ -1,0 +1,33 @@
+@theme inline {
+  --text-*: initial;
+
+  --font-sans: 'Wanted Sans Variable', system-ui, sans-serif;
+
+  --text-h2: 1.5rem;
+  --text-h2--line-height: 1.4;
+  --text-h2--font-weight: 700;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.4;
+  --text-h3--font-weight: 700;
+  --text-t2: 1rem;
+  --text-t2--line-height: 1.5;
+  --text-t2--font-weight: 700;
+  --text-b1-regular: 1rem;
+  --text-b1-regular--line-height: 1.5;
+  --text-b1-regular--font-weight: 400;
+  --text-b2-bold: 0.875rem;
+  --text-b2-bold--line-height: 1.5;
+  --text-b2-bold--font-weight: 700;
+  --text-b2-medium: 0.875rem;
+  --text-b2-medium--line-height: 1.5;
+  --text-b2-medium--font-weight: 500;
+  --text-b2-regular: 0.875rem;
+  --text-b2-regular--line-height: 1.5;
+  --text-b2-regular--font-weight: 400;
+  --text-c1-medium: 0.75rem;
+  --text-c1-medium--line-height: 1.5;
+  --text-c1-medium--font-weight: 500;
+  --text-c1: 0.75rem;
+  --text-c1--line-height: 1.5;
+  --text-c1--font-weight: 400;
+}

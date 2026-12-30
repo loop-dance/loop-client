@@ -1,0 +1,102 @@
+:root {
+  --gray-0: #ffffff;
+  --gray-50: #f3f5f9;
+  --gray-100: #d8dade;
+  --gray-200: #bec1c4;
+  --gray-300: #a5a7ab;
+  --gray-400: #8d8f93;
+  --gray-500: #75777b;
+  --gray-600: #5e6064;
+  --gray-700: #484a4d;
+  --gray-800: #333538;
+  --gray-900: #202124;
+  --gray-950: #0e0f12;
+
+  --purple-50: #f8f1ff;
+  --purple-100: #e8d0ff;
+  --purple-200: #d7adfc;
+  --purple-300: #c887fd;
+  --purple-400: #b75df9;
+  --purple-500: #ac36f5;
+  --purple-600: #8628c0;
+  --purple-700: #6c1f9c;
+  --purple-800: #531579;
+  --purple-900: #3a0c57;
+  --purple-950: #240538;
+
+  --mint-100: #deffe8;
+  --mint-300: #aafec7;
+  --mint-500: #3dff9a;
+  --mint-700: #229f5e;
+  --mint-900: #0c502c;
+
+  --orange-100: #ffe5d8;
+  --orange-300: #ffb38c;
+  --orange-500: #ff7714;
+  --orange-700: #a54b09;
+  --orange-900: #582402;
+}
+
+:root {
+  color-scheme: light;
+
+  --bg-default: var(--gray-50);
+  --bg-surface: var(--gray-0);
+  --bg-muted: var(--gray-100);
+  --bg-inverse: var(--gray-950);
+
+  --text-primary: var(--gray-950);
+  --text-secondary: var(--gray-600);
+  --text-tertiary: var(--gray-500);
+  --text-disabled: var(--gray-400);
+  --text-inverse: var(--gray-0);
+
+  --border-default: var(--gray-100);
+  --border-strong: var(--gray-200);
+  --border-focus: var(--purple-500);
+
+  --main-fill: var(--purple-500);
+  --main-on-fill: var(--gray-0);
+  --main-text: var(--purple-600);
+  --main-subtle: var(--purple-50);
+
+  --mint-fill: var(--mint-500);
+  --mint-on-fill: var(--gray-950);
+  --mint-text: var(--mint-900);
+  --mint-subtle: var(--mint-100);
+
+  --orange-fill: var(--orange-500);
+  --orange-text: var(--orange-700);
+  --orange-subtle: var(--orange-100);
+}
+
+@theme inline {
+  --color-*: initial;
+
+  --background-color-default: var(--bg-default);
+  --background-color-surface: var(--bg-surface);
+  --background-color-muted: var(--bg-muted);
+  --background-color-inverse: var(--bg-inverse);
+
+  --text-color-primary: var(--text-primary);
+  --text-color-secondary: var(--text-secondary);
+  --text-color-tertiary: var(--text-tertiary);
+  --text-color-disabled: var(--text-disabled);
+  --text-color-inverse: var(--text-inverse);
+
+  --border-color-default: var(--border-default);
+  --border-color-strong: var(--border-strong);
+  --border-color-focus: var(--border-focus);
+
+  --color-main-fill: var(--main-fill);
+  --color-main-on-fill: var(--main-on-fill);
+  --color-main-text: var(--main-text);
+  --color-main-subtle: var(--main-subtle);
+  --color-mint-fill: var(--mint-fill);
+  --color-mint-on-fill: var(--mint-on-fill);
+  --color-mint-text: var(--mint-text);
+  --color-mint-subtle: var(--mint-subtle);
+  --color-orange-fill: var(--orange-fill);
+  --color-orange-text: var(--orange-text);
+  --color-orange-subtle: var(--orange-subtle);
+}

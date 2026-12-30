@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 
+import 'wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css';
 import QueryProvider from '@/app/query-provider';
 import MSWProvider from '@/shared/mocks/msw-provider/msw-provider';
 

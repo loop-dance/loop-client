@@ -75,6 +75,7 @@ reviews:
         - for 문 대신 map, forEach, filter를 써요.
         - 배열은 스프레드 문법으로 복사해요.
         - 리스트의 key는 고유한 id를 써요. index는 순서와 개수가 바뀌지 않는 정적 리스트에만 허용하고, 랜덤 값은 쓰지 않아요.
+        - queryKey는 constants/query-key.ts 한 파일에서 관리해요. 다른 파일에 직접 적은 queryKey가 있으면 알려 주세요.
 
     - path: 'src/**/*.tsx'
       instructions: |
@@ -82,7 +83,3 @@ reviews:
         - 의미 없는 div 대신 시맨틱 태그를 쓰고, 감쌀 필요가 없으면 fragment를 써요.
         - 이미지의 alt, 버튼의 이름, 키보드 조작, 모달 포커스 이동 같은 접근성을 확인해 주세요.
         - 상태와 핸들러가 많아지면 커스텀 훅으로 분리하도록 제안해 주세요.
-
-    - path: 'src/**/apis/**/*.ts'
-      instructions: |
-        - queryKey는 constants/query-key.ts 한 파일에서 관리해요. 다른 파일에 직접 적은 queryKey가 있으면 알려 주세요.

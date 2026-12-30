@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
+
 import 'wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css';
-import '@/shared/styles/globals.css';
+import QueryProvider from '@/app/query-provider';
 import MSWProvider from '@/shared/mocks/msw-provider/msw-provider';
+
+import '@/shared/styles/globals.css';
 
 export const metadata: Metadata = {
   title: 'LOOP',
@@ -13,7 +16,9 @@ const RootLayout = ({ children }: LayoutProps<'/'>) => {
   return (
     <html lang="ko">
       <body>
-        <MSWProvider>{children}</MSWProvider>
+        <MSWProvider>
+          <QueryProvider>{children}</QueryProvider>
+        </MSWProvider>
       </body>
     </html>
   );

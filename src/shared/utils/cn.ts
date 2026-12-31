@@ -6,8 +6,10 @@ const twMerge = extendTailwindMerge({
   extend: {
     theme: {
       text: [
+        'h1',
         'h2',
         'h3',
+        't1',
         't2',
         'b1-regular',
         'b2-bold',

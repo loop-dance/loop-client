@@ -6,5 +6,6 @@
   "printWidth": 80,
   "endOfLine": "auto",
   "plugins": ["prettier-plugin-tailwindcss"],
-  "tailwindStylesheet": "./src/shared/styles/globals.css"
+  "tailwindStylesheet": "./src/shared/styles/globals.css",
+  "tailwindFunctions": ["cn"]
 }

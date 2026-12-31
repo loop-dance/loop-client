@@ -44,12 +44,15 @@
   --bg-surface: var(--gray-0);
   --bg-muted: var(--gray-100);
   --bg-inverse: var(--gray-950);
+  --bg-selected: var(--gray-800);
+  --bg-dim: color-mix(in srgb, var(--gray-950) 50%, transparent);
 
   --text-primary: var(--gray-950);
   --text-secondary: var(--gray-600);
   --text-tertiary: var(--gray-500);
   --text-disabled: var(--gray-400);
   --text-inverse: var(--gray-0);
+  --text-label: var(--gray-800);
 
   --border-default: var(--gray-100);
   --border-strong: var(--gray-200);
@@ -59,15 +62,27 @@
   --main-on-fill: var(--gray-0);
   --main-text: var(--purple-600);
   --main-subtle: var(--purple-50);
+  --main-pressed: var(--purple-600);
+  --main-text-inverse: var(--purple-100);
 
   --mint-fill: var(--mint-500);
   --mint-on-fill: var(--gray-950);
   --mint-text: var(--mint-900);
   --mint-subtle: var(--mint-100);
+  --mint-muted: var(--mint-300);
 
   --orange-fill: var(--orange-500);
   --orange-text: var(--orange-700);
   --orange-subtle: var(--orange-100);
+
+  --icon-default: var(--gray-800);
+  --icon-subtle: var(--gray-400);
+  --icon-muted: var(--gray-300);
+  --icon-disabled: var(--gray-100);
+  --icon-accent: var(--purple-200);
+
+  --status-neutral: var(--gray-700);
+  --status-neutral-subtle: var(--gray-200);
 }
 
 @theme inline {
@@ -77,12 +92,20 @@
   --background-color-surface: var(--bg-surface);
   --background-color-muted: var(--bg-muted);
   --background-color-inverse: var(--bg-inverse);
+  --background-color-selected: var(--bg-selected);
+  --background-color-dim: var(--bg-dim);
 
   --text-color-primary: var(--text-primary);
   --text-color-secondary: var(--text-secondary);
   --text-color-tertiary: var(--text-tertiary);
   --text-color-disabled: var(--text-disabled);
   --text-color-inverse: var(--text-inverse);
+  --text-color-label: var(--text-label);
+  --text-color-icon-default: var(--icon-default);
+  --text-color-icon-subtle: var(--icon-subtle);
+  --text-color-icon-muted: var(--icon-muted);
+  --text-color-icon-disabled: var(--icon-disabled);
+  --text-color-icon-accent: var(--icon-accent);
 
   --border-color-default: var(--border-default);
   --border-color-strong: var(--border-strong);
@@ -92,11 +115,16 @@
   --color-main-on-fill: var(--main-on-fill);
   --color-main-text: var(--main-text);
   --color-main-subtle: var(--main-subtle);
+  --color-main-pressed: var(--main-pressed);
+  --color-main-text-inverse: var(--main-text-inverse);
   --color-mint-fill: var(--mint-fill);
   --color-mint-on-fill: var(--mint-on-fill);
   --color-mint-text: var(--mint-text);
   --color-mint-subtle: var(--mint-subtle);
+  --color-mint-muted: var(--mint-muted);
   --color-orange-fill: var(--orange-fill);
   --color-orange-text: var(--orange-text);
   --color-orange-subtle: var(--orange-subtle);
+  --color-status-neutral: var(--status-neutral);
+  --color-status-neutral-subtle: var(--status-neutral-subtle);
 }

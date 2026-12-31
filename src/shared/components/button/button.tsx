@@ -6,7 +6,6 @@ type ButtonSize = 'md' | 'lg';
 type ButtonVariant = 'primary' | 'secondary';
 
 interface ButtonProps extends ComponentProps<'button'> {
-  text: string;
   size?: ButtonSize;
   variant?: ButtonVariant;
 }
@@ -23,10 +22,10 @@ const BUTTON_VARIANT: Record<ButtonVariant, string> = {
 };
 
 const Button = ({
-  text,
   size = 'md',
   variant = 'primary',
   type = 'button',
+  children,
   className,
   ...props
 }: ButtonProps) => {
@@ -41,7 +40,7 @@ const Button = ({
       )}
       {...props}
     >
-      {text}
+      {children}
     </button>
   );
 };

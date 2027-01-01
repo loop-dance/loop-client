@@ -7,7 +7,7 @@ interface GenreChipProps {
 
 const GenreChip = ({ genre }: GenreChipProps) => {
   return (
-    <span className="inline-flex rounded-full bg-default px-2 py-0.5 text-b2-medium text-secondary">
+    <span className="inline-flex shrink-0 rounded-full bg-default px-2 py-0.5 text-b2-medium whitespace-nowrap text-secondary">
       {GENRE_LABEL[genre]}
     </span>
   );

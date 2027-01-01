@@ -11,7 +11,7 @@ interface ButtonProps extends ComponentProps<'button'> {
 }
 
 const BUTTON_SIZE: Record<ButtonSize, string> = {
-  md: 'min-h-11 text-b2-bold',
+  md: 'text-b2-bold',
   lg: 'min-h-13 text-t2',
 };
 

@@ -32,7 +32,7 @@ const IconButton = ({
       type="button"
       aria-label={label}
       className={cn(
-        'flex size-11 shrink-0 items-center justify-center rounded-full text-label',
+        'flex size-11 shrink-0 items-center justify-center rounded-full text-icon-default',
         ICON_BUTTON_VARIANT[variant],
         className,
       )}
